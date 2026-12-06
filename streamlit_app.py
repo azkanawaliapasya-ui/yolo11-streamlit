@@ -21,7 +21,7 @@ def load_model(path):
 
 model = load_model(selected_model)
 
-model = load_model(os.path.join("models", selected_model))
+model = load_model(selected_model)
 
 uploaded_file = st.file_uploader("Upload Gambar", type=["jpg", "jpeg", "png"])
 
