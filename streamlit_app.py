@@ -6,10 +6,10 @@ import os
 st.set_page_config(page_title="Deteksi Objek YOLOv11", layout="centered")
 st.title("Deteksi Objek YOLOv11")
 
-model_files = [f for f in os.listdir("models") if f.endswith(".pt")] if os.path.exists("models") else []
+model_files = [f for f in os.listdir(".") if f.endswith(".pt")]
 
 if not model_files:
-    st.error("File model (.pt) tidak ditemukan di dalam folder models/.")
+    st.error("File model (.pt) tidak ditemukan.")
     st.stop()
 
 selected_model = st.selectbox("Pilih Model:", model_files)
@@ -18,6 +18,8 @@ conf = st.slider("Confidence Threshold", 0.1, 1.0, 0.25, 0.05)
 @st.cache_resource
 def load_model(path):
     return YOLO(path)
+
+model = load_model(selected_model)
 
 model = load_model(os.path.join("models", selected_model))
 
