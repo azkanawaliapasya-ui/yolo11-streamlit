@@ -6,7 +6,7 @@ from PIL import Image
 import streamlit as st
 from ultralytics import YOLO
 
-# 1. Konfigurasi Halaman (Gunakan layout "wide" agar lebih leluasa)
+# 1. Konfigurasi Halaman
 st.set_page_config(
     page_title="Dashboard Deteksi Objek YOLOv11",
     page_icon="🔍",
@@ -121,7 +121,7 @@ if uploaded_file is not None:
             # Simpan hasil ke session_state agar tidak hilang saat interaksi widget lain
             res_plotted_bgr = result.plot()
             res_plotted_rgb = res_plotted_bgr[:, :, ::-1]
-            res_pil = Image.fromarray(res_plotted_rgb)
+            res_pil = Image.fromarray(res_plotted_rgb).convert("RGB")
 
             # Ekstrak data deteksi untuk perhitungan
             boxes = result.boxes
@@ -157,16 +157,16 @@ if uploaded_file is not None:
             res_pil = st.session_state["res_pil"]
             st.image(res_pil, use_container_width=True)
 
-            # Konversi gambar PIL ke Bytes untuk tombol Download
+            # Konversi gambar PIL ke Bytes format JPEG (.jpg) untuk tombol Download
             buf = io.BytesIO()
-            res_pil.save(buf, format="PNG")
+            res_pil.save(buf, format="JPEG", quality=95)
             byte_im = buf.getvalue()
 
             st.download_button(
-                label="📥 Download Gambar Hasil Deteksi",
+                label="📥 Download Gambar Hasil Deteksi (.jpg)",
                 data=byte_im,
-                file_name=f"hasil_deteksi_{uploaded_file.name.rsplit('.', 1)[0]}.png",
-                mime="image/png",
+                file_name=f"hasil_deteksi_{uploaded_file.name.rsplit('.', 1)[0]}.jpg",
+                mime="image/jpeg",
                 use_container_width=True,
             )
         else:
@@ -201,7 +201,9 @@ if uploaded_file is not None:
                     )
 
             # Tampilkan Tabel Rekap & Detail
-            tab1, tab2 = st.tabs(["📋 Rekap per Kelas", "🔎 Detail Setiap Kotak (Bounding Box)"])
+            tab1, tab2 = st.tabs(
+                ["📋 Rekap per Kelas", "🔎 Detail Setiap Kotak (Bounding Box)"]
+            )
 
             with tab1:
                 rekap_df = (
