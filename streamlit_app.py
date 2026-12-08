@@ -42,10 +42,11 @@ st.markdown(
 )
 
 # 2. Unduh otomatis model yolov11m.pt jika belum ada
-MODEL_M_URL = "https://github.com/azkanawaliapasya-ui/yolo11-streamlit-github/releases/download/v1.0/yolov11m.pt"
+# GANTI tulisan di dalam tanda kutip di bawah ini dengan link dari GitHub Releases kamu
+MODEL_M_URL = "https://github.com/azkanawaliapasya-ui/yolo11-streamlit/releases/download/V1.0/yolov11m.pt"
 MODEL_M_PATH = "yolov11m.pt"
 
-if not os.path.exists(MODEL_M_PATH):
+if not os.path.exists(MODEL_M_PATH) and MODEL_M_URL.startswith("http"):
     with st.spinner("Sedang menyiapkan model yolov11m.pt, mohon tunggu..."):
         try:
             urllib.request.urlretrieve(MODEL_M_URL, MODEL_M_PATH)
